@@ -2,6 +2,11 @@ importPackage(java.io);
 importPackage(java.nio.file);
 importPackage(arkham.component);
 
+// FUNÇÃO PRINCIPAL
+// ===========================================================================
+const caminhoPack = "C:/Users/andre/PhpstormProjects/arkham_card_creator/campanhas/03_Caminho_para_Carcosa/Ecos_do_Passado";
+//const caminhoPack = "/Users/andrehankedoamaral/PhpstormProjects/arkham_card_creator/campanhas/50_Retornos/Retorno_ao_Legado_de_Dunwich/";
+
 // ===========================================================================
 // VARIÁVEIS GLOBAIS DE MAPEAMENTO
 // ===========================================================================
@@ -246,7 +251,7 @@ function limparTags(texto) {
         .replace(/\[cultist\]/gi, "<cul>")
         .replace(/\[tablet\]/gi, "<tab>")
         .replace(/\[elder_thing\]/gi, "<thi>")
-        .replace(/\[auto_fail\]/gi, "<aut>")
+        .replace(/\[auto_fail\]/gi, "<ten>")
         .replace(/\[elder_sign\]/gi, "<sig>")
         .replace(/\[\[(.*?)\]\]/g, "<t>$1</t>") 
         .replace(/<b>Objective\.<\/b>/gi, "<obj>") 
@@ -399,10 +404,7 @@ function identificarMolde(dadosCarta) {
     return MOLDES[tipo] || MOLDES["asset"];
 }
 // ===========================================================================
-// FUNÇÃO PRINCIPAL
-// ===========================================================================
-const caminhoPack = "C:/Users/andre/PhpstormProjects/arkham_card_creator/campanhas/50_Retornos/Retorno_ao_Legado_de_Dunwich";
-//const caminhoPack = "/Users/andrehankedoamaral/PhpstormProjects/arkham_card_creator/campanhas/50_Retornos/Retorno_ao_Legado_de_Dunwich/";
+
 function tradutorArkhamFinal() {
     try {
         println("\n--- 🚀 INICIANDO TRADUÇÃO FINAL ---");
@@ -577,7 +579,7 @@ function tradutorArkhamFinal() {
 				    }
 				    
 				    // Garantir que a numeração da coleção apareça (conforme o seu dump)
-				    s.set("ShowCollectionNumKberFront", "1");
+				    s.set("ShowCollectionNumberFront", "1");
 				    s.set("ShowCollectionNumberBack", "1");
 				}
 			}
