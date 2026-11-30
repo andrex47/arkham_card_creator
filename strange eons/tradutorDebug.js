@@ -4,7 +4,7 @@ importPackage(arkham.component);
 
 // FUNÇÃO PRINCIPAL
 // ===========================================================================
-const caminhoPack = "C:/Users/andre/PhpstormProjects/arkham_card_creator/campanhas/03_Caminho_para_Carcosa/Ecos_do_Passado";
+const caminhoPack = "C:/Users/andre/PhpstormProjects/arkham_card_creator/campanhas/90_Paralelos_e_PNP/Read_or_Die";
 //const caminhoPack = "/Users/andrehankedoamaral/PhpstormProjects/arkham_card_creator/campanhas/50_Retornos/Retorno_ao_Legado_de_Dunwich/";
 
 // ===========================================================================
@@ -258,10 +258,22 @@ function limparTags(texto) {
         .replace(/<b>Forced<\/b>/gi, "<for>");   
 }
 
+function normalizarTags(texto) {
+    if (!texto) return "";
+    return texto
+        .replace(/TAG\s*10:?/gi, "[skull]:")
+        .replace(/TAG\s*11:?/gi, "[cultist]:")
+        .replace(/TAG\s*12:?/gi, "[tablet]:")
+        .replace(/TAG\s*13:?/gi, "[elder_thing]:")
+        .replace(/TAG\s*14:?/gi, "[auto_fail]:")
+        .replace(/TAG\s*15:?/gi, "[elder_sign]:");
+}
+
 function extrairSimbolo(texto, tagJson) {
     if (!texto) return "";
+    var textoNormalizado = normalizarTags(texto);
     var regex = new RegExp("\\" + tagJson + "[:\\s]*([^\\n\\[]+)", "i");
-    var match = texto.match(regex);
+    var match = textoNormalizado.match(regex);
     return match ? match[1].trim() : "";
 }
 
@@ -536,23 +548,22 @@ function tradutorArkhamFinal() {
 				
 				    // Se o molde for o de TOKENS, focamos nos símbolos de caos
 				    if (nomeArquivoMolde === "Template_Scenario_Token.eon") {
-				        // Frente: Fácil/Normal
-				        s.set("Skull", limparTags(extrairSimbolo(txtFrente, "[skull]")));
-				        s.set("Cultist", limparTags(extrairSimbolo(txtFrente, "[cultist]")));
-				        s.set("Tablet", limparTags(extrairSimbolo(txtFrente, "[tablet]")));
-				        s.set("ElderThing", limparTags(extrairSimbolo(txtFrente, "[elder_thing]")));
-				        
-				        // Verso: Difícil/Especialista (Usando sua descoberta do Skull2)
-				        if (txtVerso !== "") {
-				            s.set("Skull2", limparTags(extrairSimbolo(txtVerso, "[skull]")));
-				            s.set("Cultist2", limparTags(extrairSimbolo(txtVerso, "[cultist]")));
-				            s.set("Tablet2", limparTags(extrairSimbolo(txtVerso, "[tablet]")));
-				            s.set("ElderThing2", limparTags(extrairSimbolo(txtVerso, "[elder_thing]")));
-				        }
-				        
-				        s.set("ScenarioTitle", "Fácil / Normal");
-				        s.set("ScenarioTitle2", "Difícil / Especialista");
-				    } 
+                        // FRENTE: Fácil / Normal
+                        s.set("Skull", limparTags(extrairSimbolo(txtFrente, "[skull]")));
+                        s.set("Cultist", limparTags(extrairSimbolo(txtFrente, "[cultist]")));
+                        s.set("Tablet", limparTags(extrairSimbolo(txtFrente, "[tablet]")));
+                        s.set("ElderThing", limparTags(extrairSimbolo(txtFrente, "[elder_thing]")));
+                        s.set("ScenarioTitle", "Fácil / Normal");
+                        
+                        // VERSO: Difícil / Especialista
+                        if (txtVerso !== "") {
+                            s.set("Skull2", limparTags(extrairSimbolo(txtVerso, "[skull]")));
+                            s.set("Cultist2", limparTags(extrairSimbolo(txtVerso, "[cultist]")));
+                            s.set("Tablet2", limparTags(extrairSimbolo(txtVerso, "[tablet]")));
+                            s.set("ElderThing2", limparTags(extrairSimbolo(txtVerso, "[elder_thing]")));
+                            s.set("ScenarioTitle2", "Difícil / Especialista");
+                        }
+                    }
 				    else if (nomeArquivoMolde === "Template_Scenario_Setup.eon") 
 					{
 				    // FRENTE (Side A)
