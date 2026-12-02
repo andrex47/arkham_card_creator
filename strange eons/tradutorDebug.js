@@ -4,7 +4,7 @@ importPackage(arkham.component);
 
 // FUNÇÃO PRINCIPAL
 // ===========================================================================
-const caminhoPack = "C:/Users/andre/PhpstormProjects/arkham_card_creator/campanhas/90_Paralelos_e_PNP/Read_or_Die";
+const caminhoPack = "/Users/andrehankedoamaral/PhpstormProjects/arkham_card_creator/campanhas/03_Caminho_para_Carcosa/Apot";
 //const caminhoPack = "/Users/andrehankedoamaral/PhpstormProjects/arkham_card_creator/campanhas/50_Retornos/Retorno_ao_Legado_de_Dunwich/";
 
 // ===========================================================================
@@ -136,7 +136,7 @@ var MAPA_ICONES_CENARIO = {
     "the_last_king": "TheLastKing",
     "echoes_of_the_past": "EchoesOfThePast",
     "the_unspeakable_oath": "TheUnspeakableOath",
-    "a_phantom_of_truth": "PhantomOfTruth",
+    "a_phantom_of_truth": "APhantomOfTruth",
     "the_pallid_mask": "ThePallidMask",
     "black_stars_rise": "BlackStarsRise",
     "dim_carcosa": "DimCarcosa",
