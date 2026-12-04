@@ -210,6 +210,7 @@ var MAPA_ICONES_CENARIO = {
 
 var MOLDES = {
     "asset": "Template_Asset.eon",
+    "story_asset": "Template_StoryAsset.eon",
     "investigator": "Template_Investigator.eon",
     "enemy": "Template_Enemy.eon",
     "event": "Template_Event.eon",
@@ -398,6 +399,11 @@ function identificarMolde(dadosCarta) {
     // 1. Verifica Subtipos primeiro (Fraquezas e Fraquezas Básicas)
     if (subtipo === "basicweakness" || subtipo === "weakness") {
         return MOLDES["weakness"]; 
+    }
+
+    // Ativos numerados de encontro usam o molde de ativo da história.
+    if (tipo === "asset" && dadosCarta.encounter_position) {
+        return MOLDES["story_asset"];
     }
 
     // 2. Especialização de Cenário
@@ -711,7 +717,7 @@ function tradutorArkhamFinal() {
 				// --- AJUSTE DE ÍCONE DE ENCONTRO ---
 				var chaveEncontro = (dadosCarta.encounter_code || dadosCarta.pack_code || "").toLowerCase();
 				
-				if ((tipo === "scenario" || tipo === "act" || tipo === "agenda" || tipo === "enemy" || tipo === "treachery" || tipo === "location") 
+				if ((tipo === "scenario" || tipo === "act" || tipo === "agenda" || tipo === "enemy" || tipo === "treachery" || tipo === "location" || nomeArquivoMolde === MOLDES["story_asset"])
     				&& (subtipo !== "basicweakness" && subtipo !== "weakness")) {
 				    if (chaveEncontro !== "") {
 				        var iconeEons = MAPA_ICONES_CENARIO[chaveEncontro];
